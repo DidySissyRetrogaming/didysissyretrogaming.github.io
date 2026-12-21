@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DidySissyRetrogaming — Games Completed</title>
+<meta name="description" content="Archivio dei videogiochi completati da DidySissyRetrogaming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#11101c;--panel:#201d34;--ink:#f5f0ff;--muted:#aaa4c5;--pink:#ff62b0;--cyan:#62e8e0;--yellow:#ffe17a;--line:#494263}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#383052,#171426 48%,var(--bg) 78%);color:var(--ink);font:23px 'VT323',monospace;min-height:100vh}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.1;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px 5px)}
+.wrap{width:min(1120px,94%);margin:auto}.hero{text-align:center;padding:30px 0 20px;border-bottom:1px solid var(--line)}
+.logo{font:clamp(14px,2.7vw,25px)/1.8 'Press Start 2P';color:var(--yellow);text-shadow:3px 3px #963d8e}.subtitle{font-size:30px;color:var(--cyan);letter-spacing:3px}.stripe{height:5px;max-width:500px;margin:18px auto;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan),#a88bff)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stat,.game{background:linear-gradient(145deg,#24203b,#171525);border:1px solid var(--line);box-shadow:0 5px #090812}.stat{text-align:center;padding:12px}.stat strong{display:block;color:var(--yellow);font-size:38px;font-weight:400}.stat span{color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0;align-items:center}input,select,textarea{font:21px 'VT323';background:#100f1b;color:var(--ink);border:1px solid #625879;border-radius:3px;padding:9px 11px}input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan)}#search{flex:1;min-width:190px}
+button{font:20px 'VT323';border:0;padding:9px 14px;cursor:pointer;background:var(--pink);color:#1b1020;box-shadow:0 4px #8b2c69}button.alt{background:var(--cyan);box-shadow:0 4px #237e7a}button.dark{background:var(--panel);color:var(--ink);box-shadow:0 4px #090812;border:1px solid var(--line)}button.red{background:#ff8585;box-shadow:0 4px #8e3434}
+#status{color:var(--muted);margin-left:auto}.year{display:flex;align-items:center;gap:12px;color:var(--cyan);font-size:32px;margin:28px 0 12px}.year:after{content:"";height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:15px}.game{overflow:hidden}.cover{height:170px;background:linear-gradient(135deg,#383052,#151322);display:grid;place-items:center;color:#8e87a9;font-size:26px}.cover img{width:100%;height:100%;object-fit:cover}.body{padding:12px}.title{font-size:28px;color:var(--yellow);line-height:1.05;overflow-wrap:anywhere}.meta{color:var(--cyan);margin-top:5px}.rating{color:var(--pink)}.notes{white-space:pre-wrap;overflow-wrap:anywhere;color:#c7c1da;margin-top:7px}.actions{display:flex;gap:8px;margin-top:10px}.actions button{font-size:18px;padding:5px 9px}.empty{text-align:center;padding:40px 10px;color:var(--muted);border:1px dashed var(--line)}
+footer{text-align:center;color:var(--muted);padding:36px 0}.modal{display:none;position:fixed;inset:0;background:#05040bdc;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.dialog{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:2px solid var(--pink);padding:20px}.dialog h2{font:12px/1.8 'Press Start 2P';color:var(--yellow)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:4px}.field label{color:var(--cyan)}.field input,.field textarea{width:100%}.full{grid-column:1/-1}.field textarea{min-height:75px}.end{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}.hidden{display:none!important}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.toolbar>*{width:100%}#status{margin:0}.fields{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="logo">DIDYSISSYRETROGAMING</div><div class="subtitle">GAMES COMPLETED</div><div class="stripe"></div></div></header>
+<main class="wrap">
+<section class="stats">
+<div class="stat"><strong id="total">—</strong><span>GIOCHI COMPLETATI</span></div>
+<div class="stat"><strong id="systems">—</strong><span>SISTEMI</span></div>
+<div class="stat"><strong id="years">—</strong><span>ANNI ATTIVI</span></div>
+</section>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Cerca titolo, piattaforma o note…">
+<select id="platformFilter"><option value="">Tutte le piattaforme</option></select>
+<select id="yearFilter"><option value="">Tutti gli anni</option></select>
+<button class="alt" id="export">ESPORTA CSV</button>
+<button id="loginBtn">AREA ADMIN</button>
+<button class="alt hidden" id="addBtn">+ AGGIUNGI GIOCO</button>
+<button class="dark hidden" id="logoutBtn">ESCI</button>
+<span id="status">Connessione archivio…</span>
+</div>
+<div id="catalog"></div>
+</main>
+<footer>© <span id="yr"></span> DIDYSISSYRETROGAMING · PRESS START TO REMEMBER</footer>
+
+<div class="modal" id="loginModal"><div class="dialog"><h2>ACCESSO AMMINISTRATORE</h2>
+<form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field" style="margin-top:10px"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="end"><button type="button" class="dark" data-close="loginModal">ANNULLA</button><button>ACCEDI</button></div></form></div></div>
+
+<div class="modal" id="gameModal"><div class="dialog"><h2 id="formHeading">AGGIUNGI VIDEOGIOCO</h2>
+<form id="gameForm"><input type="hidden" id="gameId"><div class="fields">
+<div class="field full"><label>Titolo *</label><input id="title" maxlength="160" required></div>
+<div class="field"><label>Piattaforma *</label><input id="platform" list="platforms" maxlength="80" required></div>
+<datalist id="platforms"><option>Amiga</option><option>Amiga 1200</option><option>Commodore 64</option><option>Arcade</option><option>NES</option><option>SNES</option><option>Mega Drive</option><option>PC Engine</option><option>PlayStation</option><option>PlayStation 2</option><option>Master System</option><option>PC</option></datalist>
+<div class="field"><label>Anno di uscita</label><input id="releaseYear" type="number" min="1970" max="2100"></div>
+<div class="field"><label>Data completamento</label><input id="completedAt" type="date"></div>
+<div class="field"><label>Voto (0–10)</label><input id="rating" type="number" min="0" max="10" step=".5"></div>
+<div class="field full"><label>URL copertina (facoltativo)</label><input id="coverUrl" type="url" placeholder="https://…"></div>
+<div class="field full"><label>Note</label><textarea id="notes" maxlength="1500"></textarea></div>
+</div><div class="end"><button type="button" class="dark" data-close="gameModal">ANNULLA</button><button>SALVA GIOCO</button></div></form></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://yepslxwatizovyqupema.supabase.co";
+const SUPABASE_KEY="sb_publishable_mI793vDPF_F7bQ07gcE1Zw_MpcbmDfx";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let games=[],admin=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const msg=(s,bad=false)=>{$("status").textContent=s;$("status").style.color=bad?"#ff8989":""};
+const open=id=>$(id).classList.add("open"),close=id=>$(id).classList.remove("open");
+$("yr").textContent=new Date().getFullYear();
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
+function setAdmin(session){admin=!!session;$("loginBtn").classList.toggle("hidden",admin);$("addBtn").classList.toggle("hidden",!admin);$("logoutBtn").classList.toggle("hidden",!admin);if(admin)msg("Modalità amministratore attiva")}
+async function load(){msg("Caricamento archivio…");const {data,error}=await db.from("games").select("*").order("completed_at",{ascending:false,nullsFirst:false}).order("title");if(error){msg("Errore: "+error.message,true);$("catalog").innerHTML='<div class="empty">Archivio non raggiungibile. Verifica la configurazione Supabase.</div>';return}games=data||[];render();msg(games.length+" giochi nell’archivio")}
+function render(){
+ const ps=[...new Set(games.map(g=>g.platform).filter(Boolean))].sort(),ys=[...new Set(games.map(g=>g.completed_at?.slice(0,4)).filter(Boolean))].sort().reverse(),p0=$("platformFilter").value,y0=$("yearFilter").value;
+ $("platformFilter").innerHTML='<option value="">Tutte le piattaforme</option>'+ps.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("");
+ $("yearFilter").innerHTML='<option value="">Tutti gli anni</option>'+ys.map(y=>`<option>${esc(y)}</option>`).join("");$("platformFilter").value=ps.includes(p0)?p0:"";$("yearFilter").value=ys.includes(y0)?y0:"";
+ $("total").textContent=games.length;$("systems").textContent=ps.length;$("years").textContent=ys.length;
+ const q=$("search").value.toLowerCase(),list=games.filter(g=>(!$("platformFilter").value||g.platform===$("platformFilter").value)&&(!$("yearFilter").value||g.completed_at?.slice(0,4)===$("yearFilter").value)&&(!q||[g.title,g.platform,g.notes].some(v=>String(v||"").toLowerCase().includes(q))));
+ if(!list.length){$("catalog").innerHTML='<div class="empty">'+(games.length?"NESSUN GIOCO TROVATO":"ARCHIVIO VUOTO — IL PRIMO GIOCO TI ASPETTA!")+'</div>';return}
+ const groups={};list.forEach(g=>{const y=g.completed_at?.slice(0,4)||"Data non indicata";(groups[y]??=[]).push(g)});
+ $("catalog").innerHTML=Object.entries(groups).sort((a,b)=>a[0]==="Data non indicata"?1:b[0]==="Data non indicata"?-1:b[0].localeCompare(a[0])).map(([y,arr])=>`<section><div class="year">${esc(y)} <small>(${arr.length})</small></div><div class="grid">${arr.map(card).join("")}</div></section>`).join("");
+}
+function card(g){const cover=g.cover_url?`<img loading="lazy" src="${esc(g.cover_url)}" alt="Copertina di ${esc(g.title)}" onerror="this.remove()">`:"NO COVER",date=g.completed_at?new Date(g.completed_at+"T00:00:00").toLocaleDateString("it-IT"):"Data non indicata";return `<article class="game"><div class="cover">${cover}</div><div class="body"><div class="title">${esc(g.title)}</div><div class="meta">${esc(g.platform)}${g.release_year?" · "+esc(g.release_year):""}</div><div class="meta">Completato: ${esc(date)}</div>${g.rating!==null&&g.rating!==""?`<div class="rating">★ ${esc(g.rating)}/10</div>`:""}${g.notes?`<div class="notes">${esc(g.notes)}</div>`:""}${admin?`<div class="actions"><button class="alt" onclick="editGame(${Number(g.id)})">MODIFICA</button><button class="red" onclick="deleteGame(${Number(g.id)})">ELIMINA</button></div>`:""}</div></article>`}
+$("search").oninput=render;$("platformFilter").onchange=render;$("yearFilter").onchange=render;
+$("loginBtn").onclick=()=>open("loginModal");$("addBtn").onclick=()=>showForm();$("logoutBtn").onclick=async()=>{await db.auth.signOut();setAdmin(null);render();msg("Sessione terminata")};
+$("loginForm").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){msg("Accesso non riuscito: "+error.message,true);return}close("loginModal");$("loginForm").reset();setAdmin(data.session);render()};
+function showForm(g={}){$("gameForm").reset();$("gameId").value=g.id||"";$("title").value=g.title||"";$("platform").value=g.platform||"";$("releaseYear").value=g.release_year||"";$("completedAt").value=g.completed_at||"";$("rating").value=g.rating??"";$("coverUrl").value=g.cover_url||"";$("notes").value=g.notes||"";$("formHeading").textContent=g.id?"MODIFICA VIDEOGIOCO":"AGGIUNGI VIDEOGIOCO";open("gameModal")}
+window.editGame=id=>{const g=games.find(x=>x.id===id);if(g)showForm(g)};
+window.deleteGame=async id=>{const g=games.find(x=>x.id===id);if(!g||!confirm(`Eliminare "${g.title}"?`))return;const {error}=await db.from("games").delete().eq("id",id);if(error){msg("Errore eliminazione: "+error.message,true);return}load()};
+$("gameForm").onsubmit=async e=>{e.preventDefault();if(!admin)return msg("Accedi come amministratore.",true);const id=$("gameId").value,record={title:$("title").value.trim(),platform:$("platform").value.trim(),release_year:$("releaseYear").value?Number($("releaseYear").value):null,completed_at:$("completedAt").value||null,rating:$("rating").value?Number($("rating").value):null,cover_url:$("coverUrl").value.trim()||null,notes:$("notes").value.trim()||null};const r=id?await db.from("games").update(record).eq("id",Number(id)):await db.from("games").insert(record);if(r.error){msg("Errore salvataggio: "+r.error.message,true);return}close("gameModal");load()};
+$("export").onclick=()=>{const cols=["title","platform","release_year","completed_at","rating","notes","cover_url"],q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv=[cols.join(";"),...games.map(g=>cols.map(k=>q(g[k])).join(";"))].join("\r\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="didysissyretrogaming-games-completed.csv";a.click();URL.revokeObjectURL(a.href)};
+db.auth.getSession().then(({data})=>setAdmin(data.session));db.auth.onAuthStateChange((_e,s)=>setAdmin(s));load();
+</script>
+</body></html>
