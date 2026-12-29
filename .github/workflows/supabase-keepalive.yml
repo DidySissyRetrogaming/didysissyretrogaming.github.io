@@ -1,1 +1,23 @@
+name: Keep Supabase project active
 
+"on":
+  schedule:
+    - cron: "17 8,14,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send a read-only request to the games table
+        env:
+          SUPABASE_URL: https://yepslxwatizovyqupema.supabase.co
+          SUPABASE_KEY: sb_publishable_mI793vDPF_F7bQ07gcE1Zw_MpcbmDfx
+        run: |
+          curl --fail --silent --show-error --retry 2 \
+            "$SUPABASE_URL/rest/v1/games?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY"
